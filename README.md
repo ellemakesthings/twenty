@@ -38,4 +38,4 @@ To this address, please · I have a reservation · Where's the restroom? · Good
 - **Photos:** 128 images from Seedream (plus a few Nano Banana Pro retakes), cut out with BiRefNet: the crew, 30 crowd extras, overhead walkers, a scene for every phrase, and props.
 - **Design:** the Humans and Work direction. A crowd of cut-out people, top-down views, highlighter yellow, navy speech bubbles. Archivo, Instrument Serif and Noto Sans SC, with the Chinese font cut down to the 175 characters the app uses (17.8 MB to 106 KB).
 
-Built November 2026. Working project: `~/Desktop/shyt/Studio/twenty` (`app/` is the source; `tools/export_app.py` rebuilds this folder).
+Built November 2026. Play it at [code-sketches-cyan.vercel.app/twenty/play](https://code-sketches-cyan.vercel.app/twenty/play/), or see [INSTALL.md](INSTALL.md) to run your own copy.

@@ -1,5 +1,19 @@
 # Install guide
 
+## Get it
+
+Play it in your browser right now: **https://code-sketches-cyan.vercel.app/twenty/play/**
+
+Or run your own copy. You need `git` and Python 3 (already on every Mac):
+
+```sh
+git clone https://github.com/ellemakesthings/twenty.git
+cd twenty/browser
+python3 -m http.server 8000
+```
+
+Then open **http://localhost:8000**.
+
 Twenty is a folder of web files (`browser/`). There's nothing to install or build, and it doesn't need an internet connection once it's loaded.
 
 ## On your phone (recommended)
@@ -21,7 +35,7 @@ The first time you hold the mic to practice, the phone asks for microphone permi
 The app uses the browser's audio and speech features, which browsers only allow from a web address, so serve the folder instead of double-clicking it:
 
 ```sh
-cd ~/Desktop/"Code Sketches"/"003 - Twenty"/browser
+cd twenty/browser
 python3 -m http.server 8000
 ```
 
@@ -50,13 +64,8 @@ Demo links overwrite that city's progress on the device.
 | Old version after an update | Close the app fully and open it again. The new version loads in the background on the first launch. |
 | Lost progress | Progress lives in the browser and the address it was made in. Clearing site data, switching browsers or using a different link starts fresh. |
 
-## Rebuilding this folder
+## Changing it
 
-From the working project:
+`browser/` is plain HTML, CSS and JavaScript with no build step. The phrases, replies and crew live in `browser/packs-business.js`, and the screens in `browser/app.js`. When you change something, also change the `CACHE` name at the top of `browser/sw.js` so installed copies pick up the update.
 
-```sh
-cd ~/Desktop/shyt/Studio/twenty
-uv run tools/export_app.py ~/Desktop/"Code Sketches"/"003 - Twenty"/browser --fonts <folder with Archivo.ttf, InstrumentSerif-Italic.ttf, NotoSansSC.ttf>
-```
-
-The fonts come from Google Fonts (`github.com/google/fonts`, under `ofl/`).
+The Chinese font is cut down to the characters the app uses. If you add Chinese text with new characters, swap `browser/fonts/` for the full Noto Sans SC from Google Fonts.

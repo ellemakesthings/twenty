@@ -294,7 +294,7 @@ screens.practice = n => {
   seedFrom('opt' + i + Date.now());
   const pool = PH.flatMap((p, j) => j === i ? [] : p.r.map(eng));
   const near = (a, b) => { const x = norm(a), y = norm(b); return x.includes(y) || y.includes(x) || x.split(' ').slice(0, 2).join(' ') === y.split(' ').slice(0, 2).join(' '); };
-  const round = r => { const right = eng(ph.r[r]); const opts = [right]; let guard = 0; while (opts.length < 3 && guard++ < 200) { const o = pick(pool); if (!opts.some(x => near(x, o))) opts.push(o); } return { right, opts: opts.sort(() => R() - .5) }; };
+  const round = r => { const right = eng(ph.r[r]); const opts = [right]; let guard = 0; while (opts.length < 3 && guard++ < 200) { const o = pick(pool); if (!opts.some(x => near(x, o))) opts.push(o); } for (let k = opts.length - 1; k > 0; k--) { const j = Math.floor(R() * (k + 1)); [opts[k], opts[j]] = [opts[j], opts[k]]; } return { right, opts }; };
   const rounds = [round(0), round(1)];
   return { bg: 'var(--yellow)', bed: ph.w, html: `
   <div class="top label"><a href="#/phrase/${n}">${ICON.close}</a><span id="pstep">Practice · ${N2(i)} · 1 of 3</span></div>
@@ -529,10 +529,17 @@ function render() {
   $app.innerHTML = `<section class="scr" style="background:${s.bg}">${s.html}</section>`;
   $app.style.background = s.bg;
   document.querySelector('meta[name=theme-color]').content = s.bg.includes('paper') ? '#F7F5F0' : s.bg.includes('gray') ? '#EDEDEA' : '#F6E46B';
-  setBed(s.bed || '');
+  curBed = s.bed || ''; setBed(curBed);
   if (s.mount) s.mount($app.firstElementChild);
 }
 addEventListener('hashchange', render);
-document.addEventListener('visibilitychange', () => { if (document.hidden) { stopClip(); setBed(''); } else render(); });
+let curBed = '';
+document.addEventListener('visibilitychange', () => { if (document.hidden) { stopClip(); setBed(''); } else setBed(curBed); });   // resume the room sound, keep the screen (and any practice round) as it was
+let lastSize = innerWidth + 'x' + innerHeight, rT;
+addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => {   // re-lay out figures on rotate / window resize, but never restart a practice or a stamp sheet
+  const sz = innerWidth + 'x' + innerHeight; if (sz === lastSize) return; lastSize = sz;
+  const route = location.hash.replace(/^#\/?/, '').split('/')[0];
+  if (!['practice', 'used'].includes(route) && !document.querySelector('.sheet')) render();
+}, 250); });
 if (!location.hash) location.hash = S.onboarded ? '#/crowd' : '#/welcome'; else render();
 })();
