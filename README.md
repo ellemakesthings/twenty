@@ -8,6 +8,8 @@ Two cities: **Mexico City** (Spanish) and **Shanghai** (Mandarin).
 
 ![Twenty: the crowd, a phrase, practice, the crossing, in Shanghai and Mexico City](screenshots/twenty-hero.png)
 
+**Watch the walkthrough:** [reels/Twenty walkthrough.mp4](reels/Twenty%20walkthrough.mp4) (vertical, with voiceover).
+
 ## What it does
 
 - **The Crowd.** Home is a yellow poster of people walking past. Your six crew stand still among them, cut out and labeled: the airport driver, the hotel front desk, the office receptionist, your client (Manager Wang or Daniela), their colleague, and the server at the business dinner. Tap anyone to meet them.
